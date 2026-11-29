@@ -20,6 +20,11 @@ const TEKS_EN = {
   "ctrl.tutup": "Close",
   "ctrl.atas": "Back to top",
   "thumb.peat": "View PEAT-SHIELD details",
+  "thumb.tubes": "View Urban Sound Classification details",
+  "tubes.t": "Urban Sound Classification",
+  "tubes.meta": "Artificial Intelligence course project · Telkom University · Team of 2 · in progress",
+  "tubes.p": "Recognizing 10 kinds of city sounds from the UrbanSound8K dataset (8,732 clips) using MFCC features, comparing Gaussian Naïve Bayes and K-NN. The key finding: K-NN looks 91% accurate when the data is split randomly, but only 54% when split by fold, because clips cut from the same recording leak into both the training and test sets. Built together with Yosafat Adventio.",
+  "tag.leak": "Data leakage",
   "thumb.emas": "View Gold Price Prediction details",
   "thumb.baja": "View Steel Plate Defect Classification details",
   "thumb.agri": "View AgriMonitor details",
@@ -54,7 +59,7 @@ const TEKS_EN = {
   "fields.lead.t": "Leadership",
   "fields.lead": "Leading events and teams, from planning to execution.",
 
-  "proyek.count": "04 projects",
+  "proyek.count": "05 projects",
   "proyek.tim": "Team",
   "proyek.detail": "View details",
   "proyek.repo": "GitHub repository →",
@@ -321,6 +326,52 @@ const PROYEK = {
         { h: "Results", p: "All six models (Logistic Regression, Random Forest, XGBoost, LightGBM, XGBRanker, LGBMRanker) beat the baselines. LightGBM was selected with P@10 of 0.324 (95% CI 0.299–0.351). In the July fire season, P@10 reached 0.755. The mentor's 0.35 target was not reached as a yearly figure, because wet months with few hotspots pull the average down." },
         { h: "My role", p: "Features, modeling, SHAP, and notebooks. Nizham handled raw data and auditing; Yosafat handled the geospatial grid, data panel, and maps." }
       ]
+    }
+  },
+  tubes: {
+    repo: "https://github.com/Yosafatadventio/TUBES-AI",
+    gambar: [
+      { src: "proyek/tubes-fold-acak.webp", caption: "Akurasi uji tiap skenario: split per fold vs split acak", en: "Test accuracy per scenario: fold split vs random split" },
+      { src: "proyek/tubes-cm.webp", caption: "Confusion matrix K-NN (semua fitur, split per fold)", en: "K-NN confusion matrix (all features, fold split)" },
+      { src: "proyek/tubes-knn.webp", caption: "Pengaruh nilai k dan jenis jarak terhadap akurasi validasi K-NN", en: "Effect of k and distance metric on K-NN validation accuracy" }
+    ],
+    id: {
+      kicker: "Tugas Besar Kecerdasan Buatan · Telkom University",
+      judul: "Klasifikasi Suara Perkotaan",
+      ringkas: "Mengenali 10 jenis suara lingkungan perkotaan (klakson, sirene, bor, anjing menggonggong, dan lainnya) dari klip audio, sambil menunjukkan bagaimana cara membagi data bisa membuat akurasi tampak jauh lebih tinggi dari kenyataan.",
+      stats: [
+        { v: "54%", l: "akurasi K-NN, split per fold" },
+        { v: "91%", l: "akurasi K-NN, split acak" },
+        { v: "8.732", l: "klip audio" },
+        { v: "10", l: "kelas suara" }
+      ],
+      bagian: [
+        { h: "Data", p: "UrbanSound8K: 8.732 klip berdurasi maksimal 4 detik, 10 kelas, dengan 10 fold bawaan. Klip dari rekaman yang sama selalu berada di fold yang sama." },
+        { h: "Fitur", p: "32 angka per klip: rata-rata dan simpangan baku 13 koefisien MFCC, zero crossing rate, RMS energy, dan spectral centroid. Standardisasi dihitung hanya dari data latih." },
+        { h: "Eksperimen", list: ["4 skenario: Gaussian Naïve Bayes dan K-NN, masing-masing dengan fitur MFCC saja atau semua fitur.", "2 cara membagi data: per fold (latih fold 1–7, validasi fold 10, uji fold 8–9) dan acak sebagai pembanding.", "Parameter (k dan jenis jarak untuk K-NN) dipilih dari data validasi, lalu model dinilai sekali pada data uji."] },
+        { h: "Hasil", p: "Pada split per fold, K-NN dengan semua fitur mencapai akurasi 0,544 (F1 macro 0,550), sedangkan Gaussian NB 0,504. Pada split acak, K-NN melonjak ke 0,912 karena kebocoran data, sementara Gaussian NB hampir tidak berubah. Pasangan kelas yang paling sering tertukar: drilling dengan jackhammer, dan air conditioner dengan engine idling." },
+        { h: "Tim", p: "Dikerjakan bersama Yosafat Adventio." }
+      ],
+      catatan: "Proyek masih berjalan."
+    },
+    en: {
+      kicker: "Artificial Intelligence course project · Telkom University",
+      judul: "Urban Sound Classification",
+      ringkas: "Recognizing 10 kinds of urban environmental sounds (car horns, sirens, drilling, dog barks, and more) from audio clips, while showing how the way data is split can make accuracy look far higher than it really is.",
+      stats: [
+        { v: "54%", l: "K-NN accuracy, fold split" },
+        { v: "91%", l: "K-NN accuracy, random split" },
+        { v: "8,732", l: "audio clips" },
+        { v: "10", l: "sound classes" }
+      ],
+      bagian: [
+        { h: "Data", p: "UrbanSound8K: 8,732 clips up to 4 seconds long, 10 classes, with 10 predefined folds. Clips from the same recording always stay in the same fold." },
+        { h: "Features", p: "32 numbers per clip: the mean and standard deviation of 13 MFCC coefficients, zero crossing rate, RMS energy, and spectral centroid. Standardization is fit on the training data only." },
+        { h: "Experiments", list: ["4 scenarios: Gaussian Naïve Bayes and K-NN, each with MFCC-only or all features.", "2 ways to split the data: by fold (train folds 1–7, validate fold 10, test folds 8–9) and randomly for comparison.", "Parameters (k and distance metric for K-NN) are chosen on validation data, then each model is evaluated once on the test set."] },
+        { h: "Results", p: "With the fold split, K-NN with all features reached 0.544 accuracy (macro F1 0.550), versus 0.504 for Gaussian NB. With the random split, K-NN jumped to 0.912 because of data leakage, while Gaussian NB barely changed. The most confused class pairs were drilling vs jackhammer and air conditioner vs engine idling." },
+        { h: "Team", p: "Built together with Yosafat Adventio." }
+      ],
+      catatan: "Project in progress."
     }
   },
   emas: {

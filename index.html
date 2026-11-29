@@ -178,7 +178,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <h2 data-i18n="nav.proyek">Proyek</h2>
-        <span class="mono" data-i18n="proyek.count">04 proyek</span>
+        <span class="mono" data-i18n="proyek.count">05 proyek</span>
       </div>
 
       <article class="project reveal">
@@ -205,6 +205,28 @@
 
       <article class="project reveal">
         <span class="n">02</span>
+        <button class="project-thumb" type="button" data-project="tubes" aria-label="Lihat detail Klasifikasi Suara Perkotaan" data-i18n-attr="aria-label:thumb.tubes"><img src="proyek/thumb/tubes.webp" srcset="proyek/thumb/tubes-400.webp 400w, proyek/thumb/tubes.webp 800w" sizes="(min-width: 760px) 260px, min(520px, calc(100vw - 108px))" alt="Grafik akurasi split per fold dibandingkan split acak" width="800" height="500" loading="lazy" decoding="async"></button>
+        <div>
+          <h3 data-i18n="tubes.t">Klasifikasi Suara Perkotaan</h3>
+          <p class="mono meta" data-i18n="tubes.meta">Tugas Besar Kecerdasan Buatan · Telkom University · Tim 2 orang · sedang berjalan</p>
+          <p data-i18n="tubes.p">Mengenali 10 jenis suara kota dari dataset UrbanSound8K (8.732 klip) memakai fitur MFCC, lalu membandingkan Gaussian Naïve Bayes dan K-NN. Temuan utamanya: K-NN tampak 91% akurat saat data dibagi acak, tetapi hanya 54% saat dibagi per fold, karena potongan dari rekaman yang sama bocor ke data latih dan data uji. Dikerjakan bersama Yosafat Adventio.</p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>scikit-learn</li>
+            <li>librosa / MFCC</li>
+            <li>K-NN</li>
+            <li>Naïve Bayes</li>
+            <li data-i18n="tag.leak">Kebocoran data</li>
+          </ul>
+          <div class="project-links">
+            <button class="doc-btn" type="button" data-project="tubes" data-i18n="proyek.detail">Lihat detail</button>
+            <a class="link" href="https://github.com/Yosafatadventio/TUBES-AI" target="_blank" rel="noopener" data-i18n="proyek.repo">Repositori GitHub →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <span class="n">03</span>
         <button class="project-thumb" type="button" data-project="emas" aria-label="Lihat detail Prediksi Harga Emas" data-i18n-attr="aria-label:thumb.emas"><img src="proyek/thumb/emas.webp" srcset="proyek/thumb/emas-400.webp 400w, proyek/thumb/emas.webp 800w" sizes="(min-width: 760px) 260px, min(520px, calc(100vw - 108px))" alt="Grafik nilai aktual vs prediksi harga emas" width="800" height="500" loading="lazy" decoding="async"></button>
         <div>
           <h3 data-i18n="emas.t">Prediksi Harga Emas</h3>
@@ -225,7 +247,7 @@
       </article>
 
       <article class="project reveal">
-        <span class="n">03</span>
+        <span class="n">04</span>
         <button class="project-thumb" type="button" data-project="baja" aria-label="Lihat detail Klasifikasi Cacat Pelat Baja" data-i18n-attr="aria-label:thumb.baja"><img src="proyek/thumb/baja.webp" srcset="proyek/thumb/baja-400.webp 400w, proyek/thumb/baja.webp 800w" sizes="(min-width: 760px) 260px, min(520px, calc(100vw - 108px))" alt="Grafik distribusi tujuh kelas cacat pelat baja" width="800" height="500" loading="lazy" decoding="async"></button>
         <div>
           <h3 data-i18n="baja.t">Klasifikasi Cacat Pelat Baja</h3>
@@ -246,7 +268,7 @@
       </article>
 
       <article class="project reveal">
-        <span class="n">04</span>
+        <span class="n">05</span>
         <button class="project-thumb" type="button" data-project="agri" aria-label="Lihat detail AgriMonitor" data-i18n-attr="aria-label:thumb.agri"><img src="proyek/thumb/agri.webp" srcset="proyek/thumb/agri-400.webp 400w, proyek/thumb/agri.webp 800w" sizes="(min-width: 760px) 260px, min(520px, calc(100vw - 108px))" alt="Tampilan riwayat monitoring dan grafik suhu AgriMonitor" width="800" height="500" loading="lazy" decoding="async"></button>
         <div>
           <h3>AgriMonitor</h3>
@@ -555,7 +577,7 @@
               <li><span class="ab-skill"><b>Web (Flask, HTML/CSS)</b><span class="mono">70%</span></span><span class="ab-bar"><i style="--v:70%"></i></span></li>
             </ul>
       <ul class="ab-stats">
-        <li><b>4</b><span data-i18n="ab.proyek">Proyek</span></li>
+        <li><b>5</b><span data-i18n="ab.proyek">Proyek</span></li>
         <li><b>8</b><span data-i18n="ab.peng">Pengalaman</span></li>
         <li><b>3</b><span data-i18n="ab.pres">Prestasi</span></li>
         <li><b>1</b><span data-i18n="ab.sert">Sertifikasi</span></li>
@@ -576,7 +598,7 @@
   <div class="g-body" id="g-body"></div>
 </dialog>
 
-<script src="assets/data.js?v=5a40bf07"></script>
+<script src="assets/data.js?v=8442f760"></script>
 <script src="assets/main.js?v=58592c19"></script>
 </body>
 </html>
