@@ -58,9 +58,8 @@ const TEKS_EN = {
   "proyek.tim": "Team",
   "proyek.detail": "View details",
   "proyek.repo": "GitHub repository →",
-  "proyek.peat": "A machine learning early-warning system that scores the risk of a VIIRS hotspot being detected within the next 7 days on a 0.25° grid over Riau's peatlands, with SHAP explanations. Uses 2019–2025 data from NASA FIRMS and Open-Meteo weather. My role: features, modeling, and SHAP.",
-  "proyek.tim3": "Team of 3 · in progress",
-  "proyek.privat": "Private repo · project in progress",
+  "proyek.peat": "An early-warning system that scores the risk of a VIIRS hotspot being detected within the next 7 days across 109 peatland cells in Riau, with patrol-priority maps and SHAP explanations. Six models were compared; LightGBM was selected with P@10 of 0.324 on the 2025 test set, above the best baseline of 0.285. My role: features, modeling, and SHAP.",
+  "proyek.tim3": "Team of 3",
   "tag.geo": "Geospatial",
   "emas.t": "Gold Price Prediction",
   "emas.meta": "Mini Project · I-SMILE Study Group · 3rd Place · Team of 2",
@@ -279,47 +278,49 @@ const DOKUMENTASI = {
 */
 const PROYEK = {
   peat: {
-    // Repo masih privat. Saat sudah publik, ganti null dengan "https://github.com/BadakGanteng31/PEAT-SHIELD-K64"
-    // dan kembalikan tautan di index.html.
-    repo: null,
-    gambar: [],
+    repo: "https://github.com/BadakGanteng31/PEAT-SHIELD-K64",
+    gambar: [
+      { src: "proyek/peat-prioritas.webp", caption: "Contoh peta prioritas patroli: 10 sel dengan skor risiko tertinggi pada 7 Agustus 2025 (dibuat dari versi awal model)", en: "Example patrol-priority map: the 10 highest-risk cells on August 7, 2025 (from the early model version)" },
+      { src: "proyek/peat-hotspot.webp", caption: "Jumlah hari ber-hotspot VIIRS per sel, 2019–2025", en: "Number of days with a VIIRS hotspot per cell, 2019–2025" },
+      { src: "proyek/peat-shap.webp", caption: "Ringkasan SHAP pada validasi 2024 (model awal XGBoost): riwayat hotspot dan hujan paling berpengaruh", en: "SHAP summary on 2024 validation (early XGBoost model): hotspot history and rainfall matter most" }
+    ],
     id: {
       kicker: "Machine Learning Solution Challenge · Cyan Academic Competition",
       judul: "PEAT-SHIELD",
-      ringkas: "Sistem peringatan dini yang memberi skor risiko terdeteksinya hotspot VIIRS dalam 7 hari ke depan pada grid 0,25° lahan gambut Riau, dengan penjelasan SHAP untuk setiap skor.",
+      ringkas: "Sistem peringatan dini yang memberi skor risiko terdeteksinya hotspot VIIRS dalam 7 hari ke depan pada 109 sel gambut Riau (grid 0,25°), lengkap dengan peta prioritas patroli dan penjelasan SHAP.",
       stats: [
-        { v: "272", l: "sel grid 0,25°" },
-        { v: "2019–2025", l: "periode data" },
-        { v: "58.834", l: "hotspot VIIRS di Riau" },
-        { v: "7 hari", l: "horizon prediksi" }
+        { v: "0,324", l: "P@10 data uji 2025" },
+        { v: "0,285", l: "P@10 baseline terbaik" },
+        { v: "6", l: "model dibandingkan" },
+        { v: "109", l: "sel gambut Riau" }
       ],
       bagian: [
-        { h: "Masalah", p: "Kebakaran lahan gambut di Riau terjadi berulang dan sulit dipadamkan begitu meluas. Proyek ini memberi skor risiko per grid-hari agar patroli bisa diprioritaskan lebih awal. Skor ini bukan probabilitas, dan hotspot tidak sama dengan kebakaran pasti." },
-        { h: "Data", list: ["NASA FIRMS VIIRS S-NPP: 1.107.992 deteksi mentah, difilter ke confidence nominal dan high, lalu 58.834 hotspot di kotak Riau diagregasi per grid-hari.", "Cuaca harian Open-Meteo (ERA5-Land) di titik pusat setiap grid: suhu maksimum, hujan, kelembapan, angin, dan kelembapan tanah dua kedalaman.", "Total 695.504 baris grid-hari (272 sel × 2.557 hari); hari tanpa hotspot tetap masuk sebagai 0."] },
-        { h: "Fitur", p: "Akumulasi hujan 7 dan 14 hari, kelembapan tanah 7 hari, jumlah hari kering berturut-turut, hari ber-hotspot dalam 7 hari sebelumnya, dan pola musim. Fitur di hari t hanya memakai data sampai hari t, jadi tidak ada kebocoran dari masa depan." },
-        { h: "Validasi", p: "Split berdasarkan waktu: latih 2019–2023, validasi 2024, uji 2025, dengan jeda (embargo) 7 hari di setiap batas. Model dan ambang dipilih hanya dari validasi 2024 dengan memaksimalkan F2, dan data uji 2025 hanya dibuka satu kali." },
+        { h: "Masalah", p: "Kebakaran lahan gambut di Riau terjadi berulang dan sulit dipadamkan begitu meluas. Proyek ini mengurutkan sel grid setiap hari berdasarkan skor risiko, supaya patroli bisa diprioritaskan lebih awal. Skor ini bukan probabilitas, dan hotspot tidak sama dengan kebakaran pasti." },
+        { h: "Data", list: ["NASA FIRMS VIIRS S-NPP 2019–2025, difilter ke confidence nominal dan high, lalu diagregasi per sel per hari.", "Cuaca harian Open-Meteo (ERA5-Land) di titik pusat setiap sel: suhu, hujan, kelembapan, angin, dan kelembapan tanah.", "Batas gambut Global Forest Watch dan batas kabupaten geoBoundaries untuk memilih 109 sel gambut."] },
+        { h: "Fitur", p: "Akumulasi hujan, kelembapan tanah, hari kering berturut-turut, pola musim, dan 11 fitur riwayat hotspot (laju 30/90/365 hari, hari sejak hotspot terakhir, tetangga, dan regional). Fitur di hari t hanya memakai data sampai hari t." },
+        { h: "Validasi", p: "Split waktu: latih 2019–2023, validasi 2024, uji 2025, dengan embargo 7 hari. Metrik utama P@10: dari 10 sel berskor tertinggi tiap hari, berapa yang benar ber-hotspot dalam 7 hari. Model dipilih dari validasi, dan data uji 2025 dibuka sekali." },
+        { h: "Hasil", p: "Enam model (Logistic Regression, Random Forest, XGBoost, LightGBM, XGBRanker, LGBMRanker) semuanya di atas baseline. LightGBM terpilih dengan P@10 0,324 (selang 95%: 0,299–0,351). Di musim kebakaran Juli, P@10 mencapai 0,755. Target mentor 0,35 belum tercapai sebagai angka tahunan, karena bulan basah dengan sedikit hotspot menurunkan rata-rata." },
         { h: "Peran saya", p: "Fitur, model, SHAP, dan notebook. Nizham mengurus data mentah dan audit, Yosafat mengurus grid geospasial, panel data, dan peta." }
-      ],
-      catatan: "Proyek masih berjalan. Hasil model akan ditambahkan setelah evaluasi selesai."
+      ]
     },
     en: {
       kicker: "Machine Learning Solution Challenge · Cyan Academic Competition",
       judul: "PEAT-SHIELD",
-      ringkas: "An early-warning system that scores the risk of a VIIRS hotspot being detected within the next 7 days on a 0.25° grid over Riau's peatlands, with a SHAP explanation for every score.",
+      ringkas: "An early-warning system that scores the risk of a VIIRS hotspot being detected within the next 7 days across 109 peatland cells in Riau (0.25° grid), with patrol-priority maps and SHAP explanations.",
       stats: [
-        { v: "272", l: "0.25° grid cells" },
-        { v: "2019–2025", l: "data period" },
-        { v: "58,834", l: "VIIRS hotspots in Riau" },
-        { v: "7 days", l: "prediction horizon" }
+        { v: "0.324", l: "P@10 on 2025 test" },
+        { v: "0.285", l: "best baseline P@10" },
+        { v: "6", l: "models compared" },
+        { v: "109", l: "peatland cells" }
       ],
       bagian: [
-        { h: "Problem", p: "Peatland fires in Riau recur and are hard to put out once they spread. The project gives a risk score per grid cell per day so patrols can be prioritized earlier. The score is not a probability, and a hotspot is not a confirmed fire." },
-        { h: "Data", list: ["NASA FIRMS VIIRS S-NPP: 1,107,992 raw detections, filtered to nominal and high confidence, with 58,834 hotspots inside the Riau box aggregated per grid cell per day.", "Daily Open-Meteo weather (ERA5-Land) at the center of each cell: max temperature, rain, humidity, wind, and soil moisture at two depths.", "695,504 grid-day rows in total (272 cells × 2,557 days); days without hotspots are kept as 0."] },
-        { h: "Features", p: "7- and 14-day rainfall, 7-day soil moisture, consecutive dry days, hotspot days in the previous 7 days, and seasonal patterns. Features on day t only use data up to day t, so nothing leaks from the future." },
-        { h: "Validation", p: "Time-based split: train 2019–2023, validation 2024, test 2025, with a 7-day embargo at each boundary. The model and threshold are chosen only on 2024 validation by maximizing F2, and the 2025 test set is opened only once." },
-        { h: "My role", p: "Features, modeling, SHAP, and notebooks. Nizham handles raw data and auditing; Yosafat handles the geospatial grid, data panel, and maps." }
-      ],
-      catatan: "The project is still in progress. Model results will be added once evaluation is complete."
+        { h: "Problem", p: "Peatland fires in Riau recur and are hard to put out once they spread. The project ranks grid cells every day by risk score so patrols can be prioritized earlier. The score is not a probability, and a hotspot is not a confirmed fire." },
+        { h: "Data", list: ["NASA FIRMS VIIRS S-NPP 2019–2025, filtered to nominal and high confidence and aggregated per cell per day.", "Daily Open-Meteo weather (ERA5-Land) at each cell's center: temperature, rain, humidity, wind, and soil moisture.", "Global Forest Watch peatland extent and geoBoundaries districts to select 109 peatland cells."] },
+        { h: "Features", p: "Rainfall accumulation, soil moisture, consecutive dry days, seasonality, and 11 hotspot-history features (30/90/365-day rates, days since last hotspot, neighbors, and region). Features on day t only use data up to day t." },
+        { h: "Validation", p: "Time-based split: train 2019–2023, validation 2024, test 2025, with a 7-day embargo. The main metric is P@10: of the 10 highest-scoring cells each day, how many actually had a hotspot within 7 days. The model was chosen on validation, and the 2025 test set was opened once." },
+        { h: "Results", p: "All six models (Logistic Regression, Random Forest, XGBoost, LightGBM, XGBRanker, LGBMRanker) beat the baselines. LightGBM was selected with P@10 of 0.324 (95% CI 0.299–0.351). In the July fire season, P@10 reached 0.755. The mentor's 0.35 target was not reached as a yearly figure, because wet months with few hotspots pull the average down." },
+        { h: "My role", p: "Features, modeling, SHAP, and notebooks. Nizham handled raw data and auditing; Yosafat handled the geospatial grid, data panel, and maps." }
+      ]
     }
   },
   emas: {

@@ -183,14 +183,14 @@
 
       <article class="project reveal">
         <span class="n">01</span>
-        <button class="project-thumb" type="button" data-project="peat" aria-label="Lihat detail PEAT-SHIELD" data-i18n-attr="aria-label:thumb.peat"><span class="thumb-art" aria-hidden="true"><span class="thumb-grid"></span><span class="thumb-dot d1"></span><span class="thumb-dot d2"></span><span class="thumb-dot d3"></span><b>PEAT-SHIELD</b><small>Riau · NASA FIRMS · Open-Meteo</small></span></button>
+        <button class="project-thumb" type="button" data-project="peat" aria-label="Lihat detail PEAT-SHIELD" data-i18n-attr="aria-label:thumb.peat"><img src="proyek/thumb/peat.webp" srcset="proyek/thumb/peat-400.webp 400w, proyek/thumb/peat.webp 800w" sizes="(min-width: 760px) 260px, min(520px, calc(100vw - 108px))" alt="Peta prioritas patroli PEAT-SHIELD di Riau" width="800" height="500" loading="lazy" decoding="async"></button>
         <div>
           <h3>PEAT-SHIELD</h3>
-          <p class="mono meta">Machine Learning Solution Challenge · Cyan Academic Competition · <span data-i18n="proyek.tim3">Tim 3 orang · sedang berjalan</span></p>
-          <p data-i18n="proyek.peat">Sistem peringatan dini berbasis machine learning yang memberi skor risiko terdeteksinya hotspot VIIRS dalam 7 hari ke depan pada grid 0,25° lahan gambut Riau, dilengkapi penjelasan SHAP. Data 2019–2025 dari NASA FIRMS dan cuaca Open-Meteo. Peran saya: fitur, model, dan SHAP.</p>
+          <p class="mono meta">Machine Learning Solution Challenge · Cyan Academic Competition · <span data-i18n="proyek.tim3">Tim 3 orang</span></p>
+          <p data-i18n="proyek.peat">Sistem peringatan dini yang memberi skor risiko terdeteksinya hotspot VIIRS dalam 7 hari ke depan pada 109 sel gambut Riau, lengkap dengan peta prioritas patroli dan penjelasan SHAP. Enam model dibandingkan; LightGBM terpilih dengan P@10 0,324 pada data uji 2025, di atas baseline terbaik 0,285. Peran saya: fitur, model, dan SHAP.</p>
            <ul class="tags">
             <li>Python</li>
-            <li>XGBoost</li>
+            <li>LightGBM</li>
             <li>SHAP</li>
             <li>NASA FIRMS</li>
             <li>Open-Meteo</li>
@@ -198,7 +198,7 @@
           </ul>
           <div class="project-links">
             <button class="doc-btn" type="button" data-project="peat" data-i18n="proyek.detail">Lihat detail</button>
-            <span class="repo-private mono"><span aria-hidden="true">🔒</span> <span data-i18n="proyek.privat">Repo privat · proyek masih berjalan</span></span>
+            <a class="link" href="https://github.com/BadakGanteng31/PEAT-SHIELD-K64" target="_blank" rel="noopener" data-i18n="proyek.repo">Repositori GitHub →</a>
           </div>
         </div>
       </article>
@@ -576,7 +576,7 @@
   <div class="g-body" id="g-body"></div>
 </dialog>
 
-<script src="assets/data.js?v=902ca92d"></script>
+<script src="assets/data.js?v=5a40bf07"></script>
 <script src="assets/main.js?v=58592c19"></script>
 </body>
 </html>
