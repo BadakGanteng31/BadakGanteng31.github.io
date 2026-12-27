@@ -21,9 +21,13 @@ const TEKS_EN = {
   "ctrl.atas": "Back to top",
   "thumb.peat": "View PEAT-SHIELD details",
   "thumb.tubes": "View Urban Sound Classification details",
+  "thumb.cnn": "View INT8 CNN Accelerator details",
+  "cnn.t": "INT8 CNN Accelerator",
+  "cnn.meta": "Digital Systems Applications course project · Telkom University · Team of 4 · in progress",
+  "cnn.p": "A SystemVerilog hardware accelerator that recognizes 8×8 handwritten digits with INT8 arithmetic: 3×3 conv, ReLU, max-pool, a fully connected layer, then argmax, taken from RTL to the LibreLane ASIC flow. The INT8 model reaches 85.1% accuracy, and the core passes 203 test vectors bit-exact against the Python model. My role: verification engineer (Python model, INT8 quantization, golden vectors, and testbenches).",
   "tubes.t": "Urban Sound Classification",
-  "tubes.meta": "Artificial Intelligence course project · Telkom University · Team of 2 · in progress",
-  "tubes.p": "Recognizing 10 kinds of city sounds from the UrbanSound8K dataset (8,732 clips) using MFCC features, comparing Gaussian Naïve Bayes and K-NN. The key finding: K-NN looks 91% accurate when the data is split randomly, but only 54% when split by fold, because clips cut from the same recording leak into both the training and test sets. Built together with Yosafat Adventio.",
+  "tubes.meta": "Artificial Intelligence course project · Telkom University · Team of 2",
+  "tubes.p": "Recognizing 10 kinds of city sounds from the UrbanSound8K dataset (8,732 clips) with 32 MFCC and spectral features, comparing Gaussian Naïve Bayes and K-NN. Under honest evaluation (fold split) K-NN reaches 0.557 accuracy, but jumps to 0.942 when the data is split randomly, because 95% of test clips come from recordings that also appear in the training set. My role: feature extraction, data splitting, evaluation, Gaussian NB, and error analysis.",
   "tag.leak": "Data leakage",
   "thumb.emas": "View Gold Price Prediction details",
   "thumb.baja": "View Steel Plate Defect Classification details",
@@ -59,7 +63,7 @@ const TEKS_EN = {
   "fields.lead.t": "Leadership",
   "fields.lead": "Leading events and teams, from planning to execution.",
 
-  "proyek.count": "05 projects",
+  "proyek.count": "06 projects",
   "proyek.tim": "Team",
   "proyek.detail": "View details",
   "proyek.repo": "GitHub repository →",
@@ -329,49 +333,91 @@ const PROYEK = {
     }
   },
   tubes: {
-    repo: "https://github.com/Yosafatadventio/TUBES-AI",
+    repo: "https://github.com/BadakGanteng31/TUBES-KECERDASAN-BUATAN",
     gambar: [
-      { src: "proyek/tubes-fold-acak.webp", caption: "Akurasi uji tiap skenario: split per fold vs split acak", en: "Test accuracy per scenario: fold split vs random split" },
-      { src: "proyek/tubes-cm.webp", caption: "Confusion matrix K-NN (semua fitur, split per fold)", en: "K-NN confusion matrix (all features, fold split)" },
-      { src: "proyek/tubes-knn.webp", caption: "Pengaruh nilai k dan jenis jarak terhadap akurasi validasi K-NN", en: "Effect of k and distance metric on K-NN validation accuracy" }
+      { src: "proyek/tubes-perbandingan.webp", caption: "Akurasi dan F1 macro Gaussian NB dan K-NN pada 4 skenario", en: "Accuracy and macro F1 of Gaussian NB and K-NN across 4 scenarios" },
+      { src: "proyek/tubes-kebocoran.webp", caption: "Selisih akurasi split acak dikurangi split per fold: K-NN naik +0,38, Gaussian NB hampir tidak berubah", en: "Random-split minus fold-split accuracy: K-NN gains +0.38, Gaussian NB barely changes" },
+      { src: "proyek/tubes-cm.webp", caption: "Confusion matrix K-NN (semua fitur, split per fold)", en: "K-NN confusion matrix (all features, fold split)" }
     ],
     id: {
       kicker: "Tugas Besar Kecerdasan Buatan · Telkom University",
       judul: "Klasifikasi Suara Perkotaan",
       ringkas: "Mengenali 10 jenis suara lingkungan perkotaan (klakson, sirene, bor, anjing menggonggong, dan lainnya) dari klip audio, sambil menunjukkan bagaimana cara membagi data bisa membuat akurasi tampak jauh lebih tinggi dari kenyataan.",
       stats: [
-        { v: "54%", l: "akurasi K-NN, split per fold" },
-        { v: "91%", l: "akurasi K-NN, split acak" },
-        { v: "8.732", l: "klip audio" },
-        { v: "10", l: "kelas suara" }
+        { v: "0,557", l: "akurasi K-NN, split per fold" },
+        { v: "0,942", l: "akurasi K-NN, split acak" },
+        { v: "95%", l: "klip uji acak yang rekamannya ada di data latih" },
+        { v: "8.732", l: "klip audio, 10 kelas" }
       ],
       bagian: [
         { h: "Data", p: "UrbanSound8K: 8.732 klip berdurasi maksimal 4 detik, 10 kelas, dengan 10 fold bawaan. Klip dari rekaman yang sama selalu berada di fold yang sama." },
-        { h: "Fitur", p: "32 angka per klip: rata-rata dan simpangan baku 13 koefisien MFCC, zero crossing rate, RMS energy, dan spectral centroid. Standardisasi dihitung hanya dari data latih." },
-        { h: "Eksperimen", list: ["4 skenario: Gaussian Naïve Bayes dan K-NN, masing-masing dengan fitur MFCC saja atau semua fitur.", "2 cara membagi data: per fold (latih fold 1–7, validasi fold 10, uji fold 8–9) dan acak sebagai pembanding.", "Parameter (k dan jenis jarak untuk K-NN) dipilih dari data validasi, lalu model dinilai sekali pada data uji."] },
-        { h: "Hasil", p: "Pada split per fold, K-NN dengan semua fitur mencapai akurasi 0,544 (F1 macro 0,550), sedangkan Gaussian NB 0,504. Pada split acak, K-NN melonjak ke 0,912 karena kebocoran data, sementara Gaussian NB hampir tidak berubah. Pasangan kelas yang paling sering tertukar: drilling dengan jackhammer, dan air conditioner dengan engine idling." },
-        { h: "Tim", p: "Dikerjakan bersama Yosafat Adventio." }
-      ],
-      catatan: "Proyek masih berjalan."
+        { h: "Fitur", p: "32 angka per klip: rata-rata dan simpangan baku 13 koefisien MFCC, zero crossing rate, RMS, dan spectral centroid (librosa). Standardisasi dihitung hanya dari data latih." },
+        { h: "Eksperimen", list: ["2 himpunan fitur: MFCC saja (S1) dan semua fitur (S2), untuk Gaussian Naïve Bayes dan K-NN.", "2 cara membagi data: per fold (latih fold 1–7, validasi fold 10, uji fold 8–9) dan acak sebagai pembanding.", "K-NN disetel pada k, jenis jarak, dan bobot dari data validasi; data uji dipakai sekali di akhir."] },
+        { h: "Hasil", p: "Pada split per fold, K-NN (S2) mencapai akurasi 0,557 dan F1 macro 0,559, lebih baik 5–7 poin dari Gaussian NB (0,504). Pada split acak, K-NN melonjak ke 0,942 dengan k = 1, sedangkan Gaussian NB justru sedikit turun. Pengecekan rekaman asal membuktikan penyebabnya: 95% klip uji pada split acak berasal dari rekaman yang juga ada di data latih, dibanding hanya 1% pada split per fold. Pasangan kelas yang paling sering tertukar: drilling dengan jackhammer, dan air conditioner dengan engine idling." },
+        { h: "Peran", p: "Saya mengerjakan bagian A: konfigurasi proyek, eksplorasi data, ekstraksi 32 fitur, pembagian data, fungsi evaluasi, Gaussian Naïve Bayes, dan analisis kesalahan. Yosafat Adventio mengerjakan bagian B: K-NN dan penyetelannya, perbandingan model, analisis kebocoran data, dan notebook Colab." }
+      ]
     },
     en: {
       kicker: "Artificial Intelligence course project · Telkom University",
       judul: "Urban Sound Classification",
       ringkas: "Recognizing 10 kinds of urban environmental sounds (car horns, sirens, drilling, dog barks, and more) from audio clips, while showing how the way data is split can make accuracy look far higher than it really is.",
       stats: [
-        { v: "54%", l: "K-NN accuracy, fold split" },
-        { v: "91%", l: "K-NN accuracy, random split" },
-        { v: "8,732", l: "audio clips" },
-        { v: "10", l: "sound classes" }
+        { v: "0.557", l: "K-NN accuracy, fold split" },
+        { v: "0.942", l: "K-NN accuracy, random split" },
+        { v: "95%", l: "random-split test clips whose recording is in training" },
+        { v: "8,732", l: "audio clips, 10 classes" }
       ],
       bagian: [
         { h: "Data", p: "UrbanSound8K: 8,732 clips up to 4 seconds long, 10 classes, with 10 predefined folds. Clips from the same recording always stay in the same fold." },
-        { h: "Features", p: "32 numbers per clip: the mean and standard deviation of 13 MFCC coefficients, zero crossing rate, RMS energy, and spectral centroid. Standardization is fit on the training data only." },
-        { h: "Experiments", list: ["4 scenarios: Gaussian Naïve Bayes and K-NN, each with MFCC-only or all features.", "2 ways to split the data: by fold (train folds 1–7, validate fold 10, test folds 8–9) and randomly for comparison.", "Parameters (k and distance metric for K-NN) are chosen on validation data, then each model is evaluated once on the test set."] },
-        { h: "Results", p: "With the fold split, K-NN with all features reached 0.544 accuracy (macro F1 0.550), versus 0.504 for Gaussian NB. With the random split, K-NN jumped to 0.912 because of data leakage, while Gaussian NB barely changed. The most confused class pairs were drilling vs jackhammer and air conditioner vs engine idling." },
-        { h: "Team", p: "Built together with Yosafat Adventio." }
+        { h: "Features", p: "32 numbers per clip: the mean and standard deviation of 13 MFCC coefficients, zero crossing rate, RMS, and spectral centroid (librosa). Standardization is fit on the training data only." },
+        { h: "Experiments", list: ["2 feature sets: MFCC only (S1) and all features (S2), for Gaussian Naïve Bayes and K-NN.", "2 ways to split the data: by fold (train folds 1–7, validate fold 10, test folds 8–9) and randomly for comparison.", "K-NN is tuned on k, distance metric, and weighting using validation data; the test set is used once at the end."] },
+        { h: "Results", p: "With the fold split, K-NN (S2) reaches 0.557 accuracy and 0.559 macro F1, 5–7 points above Gaussian NB (0.504). With the random split, K-NN jumps to 0.942 with k = 1, while Gaussian NB actually drops slightly. Checking each clip's source recording proves why: 95% of random-split test clips come from recordings that also appear in training, versus only 1% with the fold split. The most confused class pairs were drilling vs jackhammer and air conditioner vs engine idling." },
+        { h: "Role", p: "I built part A: project setup, data exploration, extraction of all 32 features, data splitting, the evaluation functions, Gaussian Naïve Bayes, and error analysis. Yosafat Adventio built part B: K-NN and its tuning, the model comparison, the data leakage analysis, and the Colab notebook." }
+      ]
+    }
+  },
+  cnn: {
+    repo: "https://github.com/BadakGanteng31/TUGAS-BESAR-APSISDIG",
+    gambar: [
+      { src: "proyek/cnn-gtkwave.webp", caption: "Waveform GTKWave satu inferensi lengkap: muat gambar, conv dan max-pool, FC, lalu argmax", en: "GTKWave waveform of one full inference: image load, conv and max-pool, FC, then argmax" }
+    ],
+    id: {
+      kicker: "Tugas Besar Aplikasi Sistem Digital · Telkom University",
+      judul: "Akselerator CNN INT8",
+      ringkas: "Akselerator perangkat keras mini yang mengklasifikasikan gambar digit tulisan tangan 8×8 (dataset UCI Optical Recognition of Handwritten Digits) dengan aritmetika INT8, dirancang dari RTL hingga alur ASIC dengan LibreLane.",
+      stats: [
+        { v: "85,1%", l: "akurasi model INT8 (1 filter)" },
+        { v: "203/203", l: "vektor uji bit-exact" },
+        { v: "480", l: "siklus per gambar" },
+        { v: "4", l: "anggota tim" }
       ],
-      catatan: "Project in progress."
+      bagian: [
+        { h: "Arsitektur", p: "Gambar 8×8 → conv 3×3 → ReLU → max-pool 2×2 → FC 9→10 → argmax → digit 0–9. Satu unit MAC INT8 dengan akumulator 24 bit dipakai bergantian untuk conv dan FC, diatur oleh FSM 6 state." },
+        { h: "Model & quantization", p: "Model dilatih di Python lalu di-quantize ke INT8. Akurasi pada 450 gambar uji: 84,4% float dan 85,1% INT8 untuk 1 filter, sehingga quantization tidak menurunkan akurasi. Versi 2 filter mencapai sekitar 94%." },
+        { h: "Verifikasi", list: ["Golden model Python menghasilkan vektor uji beserta nilai antara setiap tahap.", "Testbench self-checking untuk mac_int8, conv3x3, relu, dan maxpool2x2.", "Testbench top: 203 vektor (200 gambar uji + 3 kasus tepi) lolos dengan 10 skor FC dan digit yang sama persis dengan Python, termasuk uji reset di tengah inferensi."] },
+        { h: "Hasil sejauh ini", p: "Latensi 64 siklus muat + 416 siklus komputasi per gambar, atau sekitar 9,6 µs pada clock 50 MHz (hitungan siklus, bukan Fmax terukur). Demo FPGA di DESim berjalan. Alur ASIC dengan LibreLane (Sky130) sedang dikerjakan." },
+        { h: "Peran saya", p: "Verification engineer: model Python, quantization INT8, bobot dan golden vector, serta testbench unit. Labiib mengerjakan RTL datapath, Raenaldi RTL kontrol, dan Ardian desain fisik (LibreLane dan FPGA)." }
+      ],
+      catatan: "Proyek masih berjalan. Hasil FPGA dan ASIC akan ditambahkan setelah selesai diukur."
+    },
+    en: {
+      kicker: "Digital Systems Applications course project · Telkom University",
+      judul: "INT8 CNN Accelerator",
+      ringkas: "A mini hardware accelerator that classifies 8×8 handwritten digit images (UCI Optical Recognition of Handwritten Digits) with INT8 arithmetic, designed from RTL to the ASIC flow with LibreLane.",
+      stats: [
+        { v: "85.1%", l: "INT8 model accuracy (1 filter)" },
+        { v: "203/203", l: "test vectors bit-exact" },
+        { v: "480", l: "cycles per image" },
+        { v: "4", l: "team members" }
+      ],
+      bagian: [
+        { h: "Architecture", p: "8×8 image → 3×3 conv → ReLU → 2×2 max-pool → FC 9→10 → argmax → digit 0–9. A single INT8 MAC unit with a 24-bit accumulator is shared between conv and FC, driven by a 6-state FSM." },
+        { h: "Model & quantization", p: "The model is trained in Python and quantized to INT8. Accuracy on 450 test images: 84.4% float and 85.1% INT8 with 1 filter, so quantization costs no accuracy. A 2-filter version reaches about 94%." },
+        { h: "Verification", list: ["A Python golden model generates test vectors with intermediate values for every stage.", "Self-checking testbenches for mac_int8, conv3x3, relu, and maxpool2x2.", "Top-level testbench: 203 vectors (200 test images + 3 edge cases) pass with all 10 FC scores and the digit bit-exact against Python, including a reset mid-inference."] },
+        { h: "Results so far", p: "Latency is 64 load cycles + 416 compute cycles per image, about 9.6 µs at a 50 MHz clock (a cycle count, not a measured Fmax). The FPGA demo runs in DESim. The LibreLane ASIC flow (Sky130) is in progress." },
+        { h: "My role", p: "Verification engineer: the Python model, INT8 quantization, weights and golden vectors, and the unit testbenches. Labiib built the datapath RTL, Raenaldi the control RTL, and Ardian the physical design (LibreLane and FPGA)." }
+      ],
+      catatan: "Project in progress. FPGA and ASIC results will be added once measured."
     }
   },
   emas: {
