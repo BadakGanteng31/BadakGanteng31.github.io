@@ -68,6 +68,9 @@ const TEKS_EN = {
   "fields.lead": "Leading events and teams, from planning to execution.",
 
   "proyek.count": "07 projects",
+  "proj.feat": "★ Featured",
+  "proj.more": "More projects",
+  "skill.tb": "RTL testbenches &amp; verification",
   "proyek.tim": "Team",
   "proyek.detail": "View details",
   "proyek.repo": "GitHub repository →",
@@ -113,7 +116,7 @@ const TEKS_EN = {
   "skill.ml": "Machine Learning &amp; Data",
   "skill.regkls": "Regression &amp; classification",
   "skill.web": "Web &amp; Software",
-  "skill.net": "Networking &amp; IoT",
+  "skill.net": "Hardware, Networking &amp; IoT",
   "skill.org": "Organization",
   "learn.t": "Currently learning",
   "learn.dl.t": "Deep Learning with PyTorch",
