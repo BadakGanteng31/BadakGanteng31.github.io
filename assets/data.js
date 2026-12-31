@@ -21,6 +21,10 @@ const TEKS_EN = {
   "ctrl.atas": "Back to top",
   "thumb.peat": "View PEAT-SHIELD details",
   "thumb.tubes": "View Urban Sound Classification details",
+  "thumb.energy": "View Jakarta Solar Radiation Forecasting details",
+  "energy.t": "Jakarta Solar Radiation Forecasting",
+  "energy.meta": "Personal project · I-SMILE Lab recruitment · Environmental / Energy Forecasting",
+  "energy.p": "Forecasting daily solar radiation in Jakarta using only data up to yesterday, from NASA POWER 2015–2025. Linear Regression, Random Forest, and XGBoost are compared against three baselines; the best model cuts RMSE by about 3% versus the combined baseline and beats it in every year from 2018 to 2025. Includes a Streamlit demo.",
   "thumb.cnn": "View INT8 CNN Accelerator details",
   "cnn.t": "INT8 CNN Accelerator",
   "cnn.meta": "Digital Systems Applications course project · Telkom University · Team of 4 · in progress",
@@ -63,7 +67,7 @@ const TEKS_EN = {
   "fields.lead.t": "Leadership",
   "fields.lead": "Leading events and teams, from planning to execution.",
 
-  "proyek.count": "06 projects",
+  "proyek.count": "07 projects",
   "proyek.tim": "Team",
   "proyek.detail": "View details",
   "proyek.repo": "GitHub repository →",
@@ -329,6 +333,51 @@ const PROYEK = {
         { h: "Validation", p: "Time-based split: train 2019–2023, validation 2024, test 2025, with a 7-day embargo. The main metric is P@10: of the 10 highest-scoring cells each day, how many actually had a hotspot within 7 days. The model was chosen on validation, and the 2025 test set was opened once." },
         { h: "Results", p: "All six models (Logistic Regression, Random Forest, XGBoost, LightGBM, XGBRanker, LGBMRanker) beat the baselines. LightGBM was selected with P@10 of 0.324 (95% CI 0.299–0.351). In the July fire season, P@10 reached 0.755. The mentor's 0.35 target was not reached as a yearly figure, because wet months with few hotspots pull the average down." },
         { h: "My role", p: "Features, modeling, SHAP, and notebooks. Nizham handled raw data and auditing; Yosafat handled the geospatial grid, data panel, and maps." }
+      ]
+    }
+  },
+  energy: {
+    repo: "https://github.com/BadakGanteng31/Energy-Forecasting",
+    gambar: [
+      { src: "proyek/energy-prediksi.webp", caption: "Radiasi asli dan prediksi Linear Regression, Agustus–Oktober 2025", en: "Actual radiation vs Linear Regression forecast, August–October 2025" },
+      { src: "proyek/energy-rmse.webp", caption: "RMSE di data uji 2024–2025: ketiga model di bawah semua baseline", en: "RMSE on the 2024–2025 test set: all three models beat every baseline" },
+      { src: "proyek/energy-per-tahun.webp", caption: "Selisih RMSE terhadap baseline gabungan untuk setiap tahun 2018–2025", en: "RMSE improvement over the combined baseline for each year, 2018–2025" },
+      { src: "proyek/energy-fitur.webp", caption: "R² saat kelompok fitur ditambah satu per satu; cuaca hari ini hanya sebagai pembanding", en: "R² as feature groups are added; same-day weather is a comparison only" }
+    ],
+    id: {
+      kicker: "Proyek pribadi · Rekrutasi Lab I-SMILE",
+      judul: "Peramalan Radiasi Matahari Jakarta",
+      ringkas: "Kalau kita cuma punya data sampai kemarin, seberapa tepat radiasi matahari hari ini bisa ditebak? Proyek ini menjawabnya dengan tiga model machine learning yang diuji jujur terhadap tiga baseline.",
+      stats: [
+        { v: "0,786", l: "RMSE XGBoost (kWh/m²/hari)" },
+        { v: "0,813", l: "RMSE baseline gabungan" },
+        { v: "8/8", l: "tahun lebih baik dari baseline" },
+        { v: "4.018", l: "hari data, 2015–2025" }
+      ],
+      bagian: [
+        { h: "Data", p: "NASA POWER untuk titik Jakarta, harian 2015–2025 (4.018 hari, tanpa nilai kosong): radiasi matahari, suhu, kelembapan, angin, curah hujan, dan tekanan udara." },
+        { h: "Fitur", p: "13 fitur: radiasi beberapa hari sebelumnya, rata-rata 7 dan 30 hari, cuaca kemarin, dan posisi hari dalam setahun. Cuaca hari ini tidak dipakai karena saat meramal memang belum diketahui." },
+        { h: "Validasi", p: "Split waktu: latih 2015–2023, uji 2024–2025. Pengaturan Random Forest dan XGBoost dipilih dengan validasi urut waktu yang hanya memakai data latih. Beda skor antarmodel diuji apakah nyata atau kebetulan." },
+        { h: "Hasil", list: ["XGBoost dan Linear Regression menurunkan RMSE sekitar 3% dari baseline gabungan (0,786 dan 0,787 vs 0,813), dan 9–11% dari baseline musiman.", "Diuji ulang per tahun 2018–2025, ketiga model selalu lebih baik dari baseline gabungan, rata-rata sekitar 4%.", "Linear Regression tidak terbukti kalah dari model yang lebih rumit.", "R² masih sekitar 0,23; saat cuaca hari ini ikut dimasukkan sebagai percobaan, R² naik ke sekitar 0,4. Artinya yang kurang adalah informasi, bukan modelnya."] },
+        { h: "Keterbatasan", p: "Data NASA POWER terlambat beberapa hari; dengan data terlambat, R² turun ke sekitar 0,1. Model paling sering meleset di musim hujan. Langkah berikutnya: menambahkan prakiraan cuaca untuk hari yang diramal." }
+      ]
+    },
+    en: {
+      kicker: "Personal project · I-SMILE Lab recruitment",
+      judul: "Jakarta Solar Radiation Forecasting",
+      ringkas: "If we only have data up to yesterday, how accurately can today's solar radiation be predicted? This project answers that with three machine learning models tested honestly against three baselines.",
+      stats: [
+        { v: "0.786", l: "XGBoost RMSE (kWh/m²/day)" },
+        { v: "0.813", l: "combined baseline RMSE" },
+        { v: "8/8", l: "years better than baseline" },
+        { v: "4,018", l: "days of data, 2015–2025" }
+      ],
+      bagian: [
+        { h: "Data", p: "NASA POWER for a point in Jakarta, daily 2015–2025 (4,018 days, no missing values): solar radiation, temperature, humidity, wind, rainfall, and air pressure." },
+        { h: "Features", p: "13 features: radiation from previous days, 7- and 30-day averages, yesterday's weather, and day of year. Same-day weather is not used, since it is not known yet when forecasting." },
+        { h: "Validation", p: "Time-based split: train 2015–2023, test 2024–2025. Random Forest and XGBoost settings are tuned with time-ordered validation on training data only. Score differences between models are tested for significance." },
+        { h: "Results", list: ["XGBoost and Linear Regression cut RMSE by about 3% versus the combined baseline (0.786 and 0.787 vs 0.813), and by 9–11% versus the seasonal baseline.", "Re-tested year by year from 2018 to 2025, all three models beat the combined baseline every year, by about 4% on average.", "Linear Regression was not shown to be worse than the more complex models.", "R² is still about 0.23; adding same-day weather as an experiment raises it to about 0.4, so the missing piece is information, not the model."] },
+        { h: "Limitations", p: "NASA POWER data arrives a few days late; with delayed data, R² drops to about 0.1. Errors are largest in the rainy season. Next step: add a weather forecast for the target day." }
       ]
     }
   },
